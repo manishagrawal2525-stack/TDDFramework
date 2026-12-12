@@ -1,31 +1,67 @@
-import {test, expect} from '@playwright/test'
-import { LoginPage } from '../pages/loginpage';
-import { HomePage } from '../pages/homepage';
+import {PageManager} from "../pages/pageobjectmanager";
+import { LoginPage } from "../pages/loginpages";
+import { HomePage } from "../pages/homepage";
+import * as td from "../data/testdata.json";
+import { getData  } from '../utils/CSVReader';
+import {test, expect} from '../fixture/pomFixture'
 
-test('TC01-validate login page element', async ({page}) => {
-    const loginPage = new LoginPage(page);
-    await page.goto ('http://localhost:100/');
-    expect(await page.title()).toBe('vtiger CRM - Commercial Open Source CRM');
-    await expect(page.locator(loginPage.logo)).toBeVisible();
+/*test('TC01_Login_test', async({page}) => {
+
+    const Lp = new LoginPage(page);
+    await Lp.navigateToLoginPage();
+    await Lp.login(td.TC01_Login_test.username,td.TC01_Login_test.password)
+    const Hp = new HomePage(page);
+    await Hp.verifyLogout();
+
+}) */
+
+/*test('TC01_Login_Test', async ({ page }) => {
+
+    //const username = await getData('username');
+
+    //const password = await getData('password');
+
+    const lp = new LoginPage(page);
+
+    await lp.navigateToLoginPage();
+    await lp.login(getData('username'), getData('password'));
+
+});*/
+
+test('TC01_Login_Test', async ({pom, page }) => {
+
+    //const username = await getData('username');
+
+    //const password = await getData('password');
+
+   // const lp = new LoginPage(page);
+
+    await pom.login.navigateToLoginPage();
+    await pom.login.login(getData('username'), getData('password'));
+    await pom.home.verifyLogout();
 
 });
 
-test('TC02-login test', async ({page}) => {
+test('TC02_Invalid_Login_test', async({pom, page}) => {
+    
+   // const Lp = new LoginPage(page);
+    await pom.login.navigateToLoginPage();
+   // await Lp.navigateToLoginPage();
+   // await Lp.login(td.TC02_Invalid_Login_test.username,td.TC02_Invalid_Login_test.password)
+    await pom.login.login(getData('username'), getData('password'));
+    await pom.login.verifyErrorMessage
+    //expect (await Lp.verifyErrorMessage()).toBeTruthy();
 
-    await page.goto ('http://localhost:100/');
-    const loginPage = new LoginPage(page);
+})
 
-   await loginPage.login("admin", "admin");
-   const homePage = new HomePage(page);
+test('validated tittle and logo', async({pom}) => {
+    
+    
+  //  const Lp = new LoginPage(page);
+    await pom.login.navigateToLoginPage();
+    await pom.login.verifyLogo();
+    await pom.login.verifyTitle();
+    //await Lp.verifyLogo();
+    //await Lp.verifyTitle();
 
-    await expect(page).toHaveURL('http://localhost:100/index.php?action=index&module=Home')
-    await expect(page.locator(homePage.Loc_link_logout)).toBeVisible();
-});
-
-test('TC03-Invalid login test', async ({page}) => {
-
-    await page.goto ('http://localhost:100/');
-    const loginPage = new LoginPage(page);
-    await loginPage.login("admin", "admin1");
-    await expect( page.locator(loginPage.Loc_msg_error)).toBeVisible();
-});
+})

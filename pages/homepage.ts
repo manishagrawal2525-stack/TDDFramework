@@ -1,14 +1,20 @@
-import { Page } from "@playwright/test";
+import { expect } from "@playwright/test";
 
 export class HomePage {
 
-    Loc_link_logout = '//a[text()= "Logout"]';
-    
-    page: Page;
+    page:any;
+    linkNewLead = "//a[text()='New Lead']";
+    constructor (page:any) {
+        this.page = page;
+    }
+    async navigateToNewLeadPage() {
+        await this.page.locator(this.linkNewLead).click();
 
-    constructor(page : Page) {
-        this.page  = page;
     }
 
+    async verifyLogout() {
+        await expect(await this.page.locator("//a[text()='Logout']")).toBeVisible(); 
 
-}
+    }
+
+}   

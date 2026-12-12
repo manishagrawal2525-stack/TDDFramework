@@ -1,0 +1,4 @@
+testCase,username,password,Lastname,Company
+TC01_Login_Test,admin,admin
+TC02_Invalid_Login_test,admin,admin23
+TC04_Create_Lead_with_manadatory_fields,admin,admin,Smith,Meta
